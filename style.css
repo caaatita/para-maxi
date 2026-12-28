@@ -1,0 +1,476 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap');
+
+:root {
+    --turquesa: #55c9c0;
+    --turquesa-oscuro: #258f91;
+    --azul: #387c91;
+    --celeste: #bcece8;
+    --coral: #f49b91;
+    --amarillo: #f5d477;
+    --crema: #fffdf5;
+    --texto: #31565b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    background: linear-gradient(135deg, #d8f5ef, #a9e3df, #d8eefa);
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FONDO DECORATIVO */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(2px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::before {
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.42);
+    top: -120px;
+    right: -100px;
+    animation: flotarFondo 9s ease-in-out infinite alternate;
+}
+
+body::after {
+    width: 280px;
+    height: 280px;
+    background: rgba(244, 155, 145, 0.24);
+    bottom: -100px;
+    left: -90px;
+    animation: flotarFondo 11s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes flotarFondo {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    to {
+        transform: translate(35px, 40px) rotate(15deg);
+    }
+}
+
+/* PELOTITA DE PING-PONG */
+
+.pelota {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    top: 12%;
+    left: 5%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, white, #e8e5d9 65%, #c7c5b9);
+    border: 1px solid rgba(90, 100, 95, 0.2);
+    box-shadow: 2px 5px 10px rgba(35, 92, 96, 0.18);
+    z-index: 0;
+    pointer-events: none;
+    animation: pelotaViaje 9s ease-in-out infinite alternate;
+}
+
+@keyframes pelotaViaje {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    20% {
+        transform: translate(65vw, 12vh) rotate(180deg);
+    }
+    45% {
+        transform: translate(40vw, 65vh) rotate(360deg);
+    }
+    70% {
+        transform: translate(80vw, 35vh) rotate(540deg);
+    }
+    100% {
+        transform: translate(10vw, 75vh) rotate(720deg);
+    }
+}
+
+/* TARJETA PRINCIPAL */
+
+.container {
+    width: 100%;
+    max-width: 590px;
+    min-height: 460px;
+    padding: 60px 42px;
+    background: var(--crema);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    box-shadow:
+        0 20px 50px rgba(39, 119, 124, 0.17),
+        0 5px 15px rgba(39, 119, 124, 0.08);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* DETALLES DE ESQUINA */
+
+.container::before {
+    content: "✦";
+    position: absolute;
+    top: 17px;
+    left: 22px;
+    color: var(--coral);
+    font-size: 25px;
+    animation: girar 8s linear infinite;
+}
+
+.container::after {
+    content: "✧";
+    position: absolute;
+    right: 22px;
+    bottom: 15px;
+    color: var(--turquesa);
+    font-size: 30px;
+    animation: girar 10s linear infinite reverse;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TEXTOS */
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    font-weight: 600;
+    color: var(--azul);
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    line-height: 1.6;
+    font-weight: 500;
+    color: var(--turquesa-oscuro);
+}
+
+.subtitulo {
+    color: #e58c83;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.introduccion {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #71898a;
+    margin-bottom: 20px;
+}
+
+.instruccion {
+    font-size: 14px;
+    color: #81999a;
+    margin-bottom: 25px;
+}
+
+/* PANTALLAS */
+
+.pantalla {
+    display: none;
+    animation: aparecer 0.7s ease;
+}
+
+.pantalla.activa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* BOTONES */
+
+.zona-boton {
+    margin: 40px auto 0;
+    min-height: 90px;
+    width: max-content;
+    position: relative;
+    z-index: 10;
+}
+
+.boton {
+    background: linear-gradient(135deg, #54c9bf, #299a9a);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #237d7d, 0 9px 18px rgba(43, 143, 143, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    white-space: nowrap;
+}
+
+.boton:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 9px 0 #237d7d, 0 13px 22px rgba(43, 143, 143, 0.25);
+}
+
+.boton:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #237d7d;
+}
+
+.boton:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.verguenza {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #e28c83;
+    font-style: italic;
+    visibility: hidden;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+/* ESCENA DEL SOBRE */
+
+.escena-carta {
+    height: 205px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.sobre {
+    position: relative;
+    width: 230px;
+    height: 145px;
+    background: #f2ad9f;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px rgba(105, 90, 78, 0.18);
+    transition: transform 0.5s ease;
+}
+
+.sobre:hover {
+    transform: translateY(-6px) rotate(-2deg);
+}
+
+.parte-trasera {
+    position: absolute;
+    inset: 0;
+    background: #f2ad9f;
+    border-radius: 5px;
+}
+
+.carta {
+    position: absolute;
+    width: 195px;
+    height: 125px;
+    background: #fffdf5;
+    left: 17px;
+    bottom: 5px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Caveat', cursive;
+    font-size: 29px;
+    color: var(--turquesa-oscuro);
+    border: 1px solid #eee5d5;
+    transition: transform 1s ease;
+}
+
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 85px solid #e68e87;
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 3;
+}
+
+.frente-sobre {
+    position: absolute;
+    inset: 0;
+    background: #f2ad9f;
+    clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+    z-index: 2;
+}
+
+/* SOBRE ABIERTO */
+
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.sobre.abierto .carta {
+    transform: translateY(-115px);
+}
+
+/* CARTA COMPLETA */
+
+.carta-completa {
+    display: none;
+    margin-top: 35px;
+    padding: 35px 30px;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
+        repeating-linear-gradient(
+            transparent,
+            transparent 31px,
+            #d8eeeb 32px
+        );
+    border: 1px solid #e9dfcf;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 8px 22px rgba(50, 110, 110, 0.09);
+    animation: aparecerCarta 1.2s ease;
+    position: relative;
+}
+
+.carta-completa::before {
+    content: "✦";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: var(--coral);
+    font-size: 22px;
+}
+
+.carta-completa.visible {
+    display: block;
+}
+
+.carta-completa h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 34px;
+    color: var(--turquesa-oscuro);
+    margin-bottom: 22px;
+}
+
+.carta-completa p {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    line-height: 1.6;
+    color: #526b6b;
+    margin-bottom: 19px;
+}
+
+.carta-completa .assinatura {
+    margin-top: 30px;
+    color: #258f91;
+    font-size: 27px;
+}
+
+.carta-completa .boton {
+    display: block;
+    margin: 35px auto 0;
+}
+
+/* ANIMACIÓN CARTA */
+
+@keyframes aparecerCarta {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) rotate(-1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+/* DESPEDIDA */
+
+.despedida {
+    margin-top: 30px;
+    color: #e58c83;
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 50px 22px;
+        min-height: 430px;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .introduccion {
+        font-size: 14px;
+    }
+
+    .carta-completa {
+        padding: 28px 20px;
+    }
+
+    .carta-completa p {
+        font-size: 21px;
+    }
+
+    .sobre {
+        transform: scale(0.9);
+    }
+
+    .verguenza {
+        white-space: normal;
+    }
+
+}
